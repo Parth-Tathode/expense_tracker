@@ -6,7 +6,7 @@ venv/
 __pycache__/
 *.pyc
 
-# Database files
+# SQLite database
 *.db
 *.db-journal
 *.db-wal
