@@ -153,3 +153,26 @@ def delete_transaction(transaction_id):
                 WHERE ID = ?
                 """, (transaction_id,))
             return cursor.rowcount > 0
+
+
+def get_summary():
+    transactions = get_transactions()
+
+    total_income = 0
+    total_expenses = 0
+
+    for transaction in transactions:
+
+        if transaction["type"] == "Income":
+            total_income += transaction["amount"]
+
+        elif transaction["type"] == "Expense":
+            total_expenses += transaction["amount"]
+
+    balance = total_income - total_expenses
+
+    return {
+        "total_income": total_income,
+        "total_expenses": total_expenses,
+        "balance": balance
+    }
