@@ -1,6 +1,8 @@
-
 import { useEffect, useState } from 'react'
+import { demoApi } from './demoApi.js'
 import './App.css'
+
+const DEMO_MODE = import.meta.env.PROD
 
 // Get today's local date
 function getToday() {
@@ -31,8 +33,12 @@ function formatCurrency(amount) {
   }).format(amount / 100)
 }
 
-// Communicate with Python backend
+// Communicate with Python backend or browser demo API
 async function fetchData(url, options = {}) {
+  if (DEMO_MODE) {
+    return demoApi(url, options)
+  }
+
   const response = await fetch(url, options)
 
   const data = await response.json().catch(() => null)
@@ -319,7 +325,11 @@ function App() {
 
           <h1>Personal Expense Tracker</h1>
 
-          <p>Manage your income and daily expenses</p>
+          <p>
+            {DEMO_MODE
+              ? 'Live Demo — Transactions are saved in your browser'
+              : 'Manage your income and daily expenses'}
+          </p>
 
         </div>
 
@@ -753,7 +763,9 @@ function App() {
 
       <footer className="footer">
 
-        Personal Expense Tracker | Core Python + React
+        {DEMO_MODE
+          ? 'Personal Expense Tracker | React + LocalStorage Demo'
+          : 'Personal Expense Tracker | Core Python + React'}
 
       </footer>
 
