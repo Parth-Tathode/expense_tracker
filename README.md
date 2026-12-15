@@ -1,73 +1,153 @@
+
 # Personal Expense Tracker
 
-A full-stack Personal Expense Tracker developed using Core Python, React and SQLite. The application helps users manage their income, track daily expenses and monitor their available balance through a responsive dark-themed dashboard.
+A full-stack Personal Expense Tracker developed using Core Python, React.js and SQLite. The application helps users manage their income, track daily expenses and monitor their available balance through a modern and responsive dashboard.
 
-## Features
+## Live Demo
 
-- Add income and expense transactions
-- View transaction history
-- Edit existing transactions
-- Delete transactions with confirmation
-- Automatic income and expense calculations
-- Available balance calculation
-- Category-based transactions
-- Persistent SQLite database storage
-- Transaction input validation
-- Responsive dark-themed user interface
-- REST API using Python's built-in HTTP server
+[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Project-success?style=for-the-badge)](https://parth-tathode.github.io/expense_tracker/)
+
+- **Live Website:** https://parth-tathode.github.io/expense_tracker/
+- **GitHub Repository:** https://github.com/Parth-Tathode/expense_tracker
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Core Python | Backend development |
-| http.server | REST API server |
-| SQLite | Database management |
-| React | Frontend development |
-| JavaScript | Frontend functionality |
-| CSS | User interface styling |
-| Vite | Frontend development and build tool |
-| Git | Version control |
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-No external Python frameworks or runtime packages are required.
+| Component | Technology |
+|-----------|------------|
+| Frontend | React.js, JavaScript, HTML, CSS |
+| Backend | Core Python |
+| HTTP Server | Python built-in http.server |
+| Database | SQLite |
+| API | REST API |
+| Build Tool | Vite |
+| Version Control | Git and GitHub |
+| Hosting | GitHub Pages |
+| CI/CD | GitHub Actions |
+| Live Demo Storage | Browser LocalStorage |
+
+## Features
+
+- Add income and expense transactions.
+- View complete transaction history.
+- Edit existing transactions.
+- Delete transactions with confirmation.
+- Automatically calculate total income.
+- Automatically calculate total expenses.
+- Calculate available balance.
+- Categorize income and expenses.
+- Validate transaction amounts and dates.
+- Store transactions permanently in SQLite locally.
+- Save live demo transactions using LocalStorage.
+- Responsive dark-themed dashboard.
+- Automated deployment using GitHub Actions.
+- No external Python backend frameworks required.
 
 ## System Architecture
 
-React Frontend → REST API → Core Python Backend → SQLite Database
+### Local Full-Stack Application
 
-The React frontend communicates with the Python backend using HTTP requests and the JavaScript Fetch API. The backend validates requests, performs database operations and returns JSON responses.
+```text
+React Frontend
+      |
+      v
+Vite Proxy
+      |
+      v
+Core Python HTTP Server
+      |
+      v
+REST API
+      |
+      v
+SQLite Database
+```
+
+### Public Live Demo
+
+```text
+GitHub Repository
+      |
+      v
+GitHub Actions
+      |
+      v
+Vite Production Build
+      |
+      v
+GitHub Pages
+      |
+      v
+React Dashboard
+      |
+      v
+JavaScript Demo API
+      |
+      v
+Browser LocalStorage
+```
 
 ## Project Structure
 
-- expense-tracker/
-  - config.py — Application configuration
-  - database.py — Database initialization
-  - transactions.py — CRUD operations and validation
-  - server.py — HTTP server and REST API
-  - requirements.txt — Python dependency information
-  - data/ — Local SQLite database
-  - frontend/ — React frontend application
-    - src/App.jsx — Main application component
-    - src/App.css — Dashboard styling
-    - src/index.css — Global styling
-    - src/main.jsx — React entry point
-    - vite.config.js — Vite and API proxy configuration
-    - package.json — Frontend dependencies
-  - .gitignore
-  - README.md
+```text
+expense-tracker/
+|
+|-- .github/
+|   |-- workflows/
+|       |-- deploy.yml
+|
+|-- data/
+|   |-- expenses.db
+|
+|-- frontend/
+|   |-- public/
+|   |-- src/
+|   |   |-- App.jsx
+|   |   |-- App.css
+|   |   |-- demoApi.js
+|   |   |-- main.jsx
+|   |-- index.html
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- vite.config.js
+|
+|-- config.py
+|-- database.py
+|-- transactions.py
+|-- server.py
+|-- requirements.txt
+|-- .gitignore
+|-- README.md
+```
 
-## Installation and Setup
+The SQLite database is generated locally and is excluded from version control.
 
-### Prerequisites
+## Prerequisites
 
-- Python 3.10 or later
+Before running the application locally, install:
+
+- Python 3
 - Node.js compatible with the project's Vite version
 - npm
 - Git
+- Visual Studio Code (optional)
 
-### 1. Create a Python Virtual Environment
+## Installation and Setup
 
-From the project root, execute:
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Parth-Tathode/expense_tracker.git
+cd expense_tracker
+```
+
+### Step 2: Create a Python Virtual Environment
 
 ```powershell
 python -m venv venv
@@ -79,98 +159,245 @@ Activate the virtual environment on Windows:
 .\venv\Scripts\Activate.ps1
 ```
 
-### 2. Initialize the Database
+### Step 3: Install Python Dependencies
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+The backend uses Python standard library modules and does not require external Python frameworks.
+
+### Step 4: Initialize the Database
 
 ```powershell
 python database.py
 ```
 
-### 3. Start the Backend Server
+The SQLite database stores transaction records locally.
+
+### Step 5: Start the Python Backend
 
 ```powershell
 python server.py
 ```
 
-Backend URL: http://127.0.0.1:8000
+Backend URL:
 
-### 4. Install Frontend Dependencies
+```text
+http://127.0.0.1:8000
+```
 
-Open a separate terminal:
+Keep the backend terminal running.
+
+### Step 6: Start the React Frontend
+
+Open a new terminal in the project root.
 
 ```powershell
 cd frontend
 npm install
-```
-
-### 5. Start the React Application
-
-```powershell
 npm run dev
 ```
 
-Frontend URL: http://localhost:5173
+Frontend URL:
 
-Keep both the backend and frontend servers running while using the application.
+```text
+http://localhost:5173/
+```
 
-## REST API Endpoints
+Open this URL in your browser to access the full-stack application.
+
+## REST API Documentation
 
 | Method | Endpoint | Description |
-|---|---|---|
+|--------|----------|-------------|
+| GET | / | Check backend status |
 | GET | /api/transactions | Retrieve all transactions |
-| POST | /api/transactions | Add a transaction |
-| PUT | /api/transactions/:id | Update a transaction |
-| DELETE | /api/transactions/:id | Delete a transaction |
 | GET | /api/summary | Retrieve financial summary |
 | GET | /api/categories | Retrieve transaction categories |
+| POST | /api/transactions | Create a transaction |
+| PUT | /api/transactions/{id} | Update a transaction |
+| DELETE | /api/transactions/{id} | Delete a transaction |
+
+### Sample Transaction Request
+
+```json
+{
+  "type": "Income",
+  "category": "Salary",
+  "amount": "10000.00",
+  "description": "Monthly salary",
+  "date": "2026-12-15"
+}
+```
+
+### Financial Summary Calculation
+
+```text
+Available Balance = Total Income - Total Expenses
+```
+
+Example:
+
+```text
+Total Income     = Rs. 10,000
+Total Expenses   = Rs. 2,500
+Available Balance = Rs. 7,500
+```
 
 ## Database Design
 
-The application uses SQLite for persistent storage.
+The SQLite database stores the following transaction information:
 
-Transaction records contain:
+| Column | Description |
+|--------|-------------|
+| id | Unique transaction ID |
+| type | Income or Expense |
+| category | Transaction category |
+| amount | Transaction amount in paise |
+| description | Optional transaction description |
+| date | Transaction date |
+| created_at | Record creation timestamp |
 
-- Transaction ID
-- Transaction type
-- Category
-- Amount
-- Description
-- Transaction date
-- Creation timestamp
+Financial amounts are stored as integer paise to avoid floating-point rounding issues in financial calculations.
 
-Monetary amounts are stored as integer paise to avoid floating-point rounding errors.
+## Transaction Categories
 
-The available balance is calculated by subtracting total expenses from total income.
+### Income Categories
 
-## Testing and Build
+- Salary
+- Pocket Money
+- Scholarship
+- Internship Stipend
+- Freelancing
+- Business Income
+- Gifts
+- Investment Returns
+- Other
 
-Run frontend code validation:
+### Expense Categories
+
+- Food
+- Transportation
+- Education
+- Rent
+- Shopping
+- Entertainment
+- Healthcare
+- Groceries
+- Utilities
+- Subscriptions
+- Other
+
+## Testing and Production Build
+
+Navigate to the frontend directory:
 
 ```powershell
 cd frontend
+```
+
+Check code quality:
+
+```powershell
 npm run lint
 ```
 
-Generate the frontend production build:
+Generate the production build:
 
 ```powershell
 npm run build
 ```
 
-## Future Enhancements
+Preview the production application:
 
-- Monthly budget management
-- Category-wise expense analytics
-- Interactive financial charts
-- CSV export functionality
-- Transaction search and filtering
-- User authentication
+```powershell
+npm run preview
+```
+
+Production preview URL:
+
+```text
+http://localhost:4173/expense_tracker/
+```
+
+## Deployment
+
+The React application is deployed using GitHub Pages and GitHub Actions.
+
+The automated deployment workflow performs the following operations:
+
+1. Checks out the repository.
+2. Configures Node.js.
+3. Installs frontend dependencies.
+4. Runs ESLint validation.
+5. Builds the React application.
+6. Uploads the production build artifact.
+7. Deploys the application to GitHub Pages.
+
+Every push to the main branch automatically triggers the deployment workflow.
+
+## Local Application vs Live Demo
+
+| Feature | Local Application | Live Demo |
+|---------|-------------------|-----------|
+| Frontend | React.js | React.js |
+| Backend | Core Python | JavaScript Demo API |
+| Storage | SQLite | LocalStorage |
+| REST API | Python HTTP Server | Browser API Simulation |
+| Python Server Required | Yes | No |
+| Hosting | Localhost | GitHub Pages |
+| Public Access | No | Yes |
+
+GitHub Pages supports static website hosting and cannot execute a Python backend.
+
+Therefore, the public live demo uses browser LocalStorage, while the original local application uses Core Python REST APIs and SQLite.
 
 ## Limitations
 
-This project is designed for local development and educational purposes. Python's built-in HTTP server is not intended for production deployment.
+- The live demo stores data in the user's browser.
+- Clearing browser storage removes live demo transactions.
+- Transactions are not synchronized across devices.
+- User authentication is not currently implemented.
+- The application is designed for personal use and educational purposes.
+
+## Future Enhancements
+
+- User registration and authentication.
+- Monthly expense reports.
+- Interactive financial charts.
+- Budget planning and alerts.
+- CSV and PDF report exports.
+- Advanced transaction filtering.
+- Cloud database integration.
+- Multi-user support.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Core Python programming.
+- REST API development.
+- SQLite database management.
+- CRUD operations.
+- React frontend development.
+- Frontend and backend integration.
+- Financial data validation.
+- Git version control.
+- GitHub repository management.
+- CI/CD automation.
+- Production builds and website deployment.
 
 ## Author
 
 **Parth Tathode**
 
-Developed as a full-stack Python and React portfolio project to demonstrate backend development, REST API implementation, database management and frontend integration.
+GitHub: https://github.com/Parth-Tathode
+
+## Acknowledgement
+
+This project was developed as an independent full-stack portfolio project to demonstrate practical knowledge of Python, React, database management, REST APIs and automated website deployment.
+
+---
+
+If you find this project useful, consider giving the repository a star.
