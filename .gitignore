@@ -1,28 +1,50 @@
-# Python
+
+# Python virtual environments
 venv/
 .venv/
+env/
+
+# Python cache files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Database
+# SQLite database files
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
 
-# Environment
+# Environment variables
 .env
-.vscode/
-.pytest_cache/
+.env.*
+!.env.example
 
-# React
+# React dependencies
 node_modules/
+
+# React build files
 dist/
+build/
 
-# Old frontend
+# Testing cache
+.pytest_cache/
+.coverage
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Legacy application files
 app_streamlit.py
-
-# Temporary testing
-test_api.py
-
 app.py
+
+# Temporary testing files
+test_api.py
