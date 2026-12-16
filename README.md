@@ -49,6 +49,28 @@ A full-stack Personal Expense Tracker developed using Core Python, React.js and 
 - Automated deployment using GitHub Actions.
 - No external Python backend frameworks required.
 
+
+## Project Screenshots
+
+### 1. Financial Dashboard
+
+Displays total income, total expenses and available balance with automatic calculations.
+
+![Financial Dashboard](screenshots/Dashboard.webp)
+
+### 2. Add Transaction
+
+Allows users to add income and expense transactions with category, amount, date and description.
+
+![Add Transaction](screenshots/Add_Transaction.webp)
+
+### 3. Transaction History
+
+Displays all transaction records with edit and delete functionality.
+
+![Transaction History](screenshots/Transaction_History.webp)
+
+
 ## System Architecture
 
 ### Local Full-Stack Application
